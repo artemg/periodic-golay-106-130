@@ -1,0 +1,298 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs}
+\usepackage[margin=1in,includefoot,footskip=23pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Binary periodic Golay pairs of lengths 106 and 130},pdfauthor={Artem Germanov}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Binary periodic Golay pairs of lengths 106 and 130\par}
+\medskip Artem Germanov\\[2pt] 25 November 2026
+\end{center}
+\begin{abstract}
+A periodic Golay pair consists of two sign sequences whose correlations with
+their own cyclic shifts cancel at every nonzero shift. We give one such pair
+of length 106 and two inequivalent pairs of length 130. We found the pairs by
+constructing the second sequence from the first. At length 106, recording
+whether each sign agrees with the one 53 positions away allowed us to discard
+whole families of sequences at once. At length 130 we split the first sequence
+into even and odd positions and matched halves whose contributions cancel at every even shift.
+\end{abstract}
+
+\section{The existence question}
+Place a row of signs on a circle and compare it with a copy rotated by one or
+more positions. Its score is the number of agreements minus the number of
+disagreements. Two rows form a periodic Golay pair if their scores add to zero
+at every nonzero rotation. For example, at length two, rotating \((+,+)\) by
+one position gives two agreements, while rotating \((+,-)\) gives two
+disagreements. Thus the scores are \(2\) and \(-2\) at the only shift to check.
+
+Which lengths admit such a pair? \DJ okovi\'c and Kotsireas listed 106 and 130
+among the open cases in 2015 \cite[\S5]{dk}. Lumsden, Kotsireas and Bright
+subsequently found pairs at length 90 using compression \cite[\S7.1]{lkb}.
+We establish existence at 106 and 130 by exhibiting the signs in
+Section~\ref{sec:pairs}. We search restricted families in which the first row
+determines the second. A single successful choice then settles existence at
+that length.
+
+\heading{Searching one row.}
+For a row \(A\) of even length \(n\), write its score at shift \(s\) as
+\(C_A(s)=\sum_{i=0}^{n-1} A_i A_{i+s}\), with indices taken modulo the row
+length throughout. We use two standard operations on sign sequences,
+decimation and alternating negation \cite[\S2.1]{lkb}. Choose \(k\) coprime
+to \(n\), read \(A\) in steps of \(k\) starting at index zero, and flip the
+signs at odd indices of the resulting row. We require \(B\) to be that row.
+We checked this relation in two earlier examples. It holds for Golay's length-10
+pair with \(k=7\) after replacing \(A_j\) by \(-A_{j+1}\) \cite{golay},
+and directly for the published length-122 pair with \(k=111\) \cite[\S3.3]{dk}.
+
+Each fixed \(k\) leaves \(n\) signs to choose. The test on those signs follows
+by reindexing the sum for \(C_B\). Each product in it acquires the sign
+\((-1)^s\), and its two indices in \(A\) are \(ks\) apart. Thus
+\begin{equation}
+ B_i=(-1)^i A_{ki},\qquad C_A(s)+(-1)^s C_A(ks)=0\quad(1\le s<n).
+ \label{eq:one}
+\end{equation}
+\begin{center}
+\begin{tabular}{rll}
+\toprule
+Length & All ordered pairs \((A,B)\) & Candidates for one fixed \(k\)\\
+\midrule
+106 & \(2^{212}\approx 6.582\times10^{63}\) & \(2^{106}\approx 8.113\times10^{31}\)\\
+130 & \(2^{260}\approx 1.853\times10^{78}\) & \(2^{130}\approx 1.361\times10^{39}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+There is also a useful check on the row sums. Summing \(C_A(s)\) over all
+shifts counts every product \(A_iA_j\) once, giving \((\sum_i A_i)^2\).
+For a complementary pair only the zero shift contributes to the combined
+sum. Hence \((\sum_i A_i)^2+(\sum_i B_i)^2=2n\). Since \(k\) is odd,
+the sum of \(B\) is the alternating sum \(\sum_i(-1)^i A_i\).
+
+\newpage
+\section{Finding a pair at length 106}
+At an even shift \(s\), equation~\eqref{eq:one} requires the scores at \(s\)
+and \(ks\) to have opposite signs and equal magnitude. We chose \(k\) so that
+applying the same rule a second time returns to a score we already know.
+A shift and its reverse have the same score, so \(k^2\equiv-1\pmod{106}\)
+does this. The two choices are 23 and \(83\equiv-23\). They give reversals
+of the same second row, so we used 23. For the first row printed in
+Section~\ref{sec:pairs}, the successive shifts \(2,46,104\) have scores
+\(-2,+2,-2\), and \(104\equiv-2\).
+
+Even with \(k\) fixed there are \(2^{106}\) rows. Pair positions halfway around
+the circle, \(i\) and \(i+53\). Knowing whether the two signs agree still
+leaves a choice of their first sign, but determines the second once that
+choice is made. We record the agreements in a 53-bit mask \(M\), with a
+one for agreement. Each mask thus stands for \(2^{53}\) rows. We first ask
+whether a mask can be ruled out before choosing any of those signs.
+
+\heading{What the mask reveals.}
+Each residue \(j\) modulo 53 occurs once at an even position and once at an odd
+position. Call their entries \(E_j,O_j\), and set \(U_j=(E_j+O_j)/2\) and
+\(V_j=(E_j-O_j)/2\). At an agreement, \(U_j\) holds the shared sign and
+\(V_j=0\). At a disagreement, \(V_j\) holds the even-position sign and
+\(U_j=0\). For a shift \(s\), let \(d\) be its residue modulo 53.
+An even shift compares positions of the same parity and an odd shift
+interchanges them, giving \(C_A(s)=2(C_U(d)+(-1)^s C_V(d))\).
+Each nonzero \(d\) occurs at one even and one odd shift. Adding their equations
+in~\eqref{eq:one} leaves \(C_U(d)+C_V(kd)=0\). Subtracting them gives the
+same condition at \(kd\), since \(k^2d\equiv-d\). It suffices to test
+\(1\le d\le26\), as reverse shifts give the same scores and shift 53 cancels automatically.
+
+Write \(H(d)\) for the number of positions where \(M\) and its rotation by
+\(d\) both have a one. The first correlation has \(H(d)\) nonzero products.
+The second counts products at two zero-bits, giving \(53-2|M|+H(kd)\)
+nonzero products, where \(|M|\) counts the ones. Each product is \(+1\) or
+\(-1\). An odd number cannot cancel, so \(H(d)\) and \(H(kd)\) must have
+opposite parity. One failed shift rules out all \(2^{53}\) rows for that mask.
+
+We chose the row sums \(4,14\), since \(4^2+14^2=212\). Then
+\(\sum_j U_j=2\) and \(\sum_j V_j=7\). In particular, \(U\) has an even
+number of nonzero signs, so the mask has an even number of ones. Up to reversing a shift,
+multiplication by 23 pairs the 26 distances into 13 pairs. The test prescribes
+one odd overlap in each pair. We generated masks from the \(2^{13}\) allowed
+overlap patterns using a finite-field norm.\footnote{Encode the mask as
+\(m(x)=\sum_{M_j=1}x^j\) with binary coefficients modulo \(x^{53}-1\).
+The coefficient of \(x^d\) in \(m(x)m(x^{-1})\) is \(H(d)\bmod 2\).
+The even-weight polynomials form a field of order \(2^{52}\), since 2 has
+order 52 modulo 53. Inversion of \(x\) raises \(m\) to the power \(2^{26}\).
+The product is therefore the norm to the subfield of order \(2^{26}\);
+each of the \(2^{13}\) allowed nonzero values has \(2^{26}+1\) preimages.}
+Of the \(2^{52}\) even-weight masks, 549,755,822,080 pass. Identifying masks
+related by rotation or multiplication of indices by a nonzero residue leaves
+199,476,148 classes. The discovery run examined 1,383,645 classes
+(0.694\%) through the batch containing the reported pair.
+
+\heading{Choosing the signs.}
+At each shift, exactly half the nonzero products must be negative. A product is
+negative when its two sign bits differ. Modulo two this is the sum of the bits,
+so the required parity of the negative count gives a linear equation. For the
+mask of the reported pair the 26 shift equations are independent. The
+parities of the numbers of minus signs required to give the totals \(2,7\)
+supply one further independent equation. This leaves \(53-27=26\) free bits. In a CPU
+replay of this mask we tried all \(2^{26}=67{,}108{,}864\) assignments.
+Of these, 2,718,830 had the required sums and one passed every shift.
+
+\newpage
+\section{Matching the even and odd positions at length 130}
+At length 130, \(k^2\equiv-1\pmod{130}\) gives two choices up to sign,
+47 and 57. Here we can organize the search around a shorter sequence. Write
+the 130 entries of \(A\) in 13 rows of ten, and let \(T_r\) be the sum
+of column \(r\), for \(0\le r<10\). These ten sums are a \emph{compression}
+of \(A\) \cite{compression}. Knowing them lets us test a necessary condition
+on a whole family of length-130 rows before expanding any of them.
+
+Indeed, the correlation \(C_T(d)\) collects all products from \(A\) whose
+index difference is \(d\) modulo ten. The compressed second row has entries
+\((-1)^rT_{kr\bmod 10}\). Consequently the two compressed rows must have
+canceling correlations at every nonzero shift modulo ten. At zero their
+combined score must be 260, the sum of the full scores over all shifts
+divisible by ten. Their squared norms are equal, so \(\sum_r T_r^2=130\).
+
+Each column sum is odd because it adds 13 signs. For \(2n=260\) the possible absolute
+totals, up to order, are \((2,16)\) and \((8,14)\). We used these
+positive, ordered choices. Among the 211,200 ten-column patterns with these
+totals and squared norm 130, 7,120 pass the compressed correlation test.
+Even cyclic shifts and multiplication of indices by units modulo ten
+reduce them to 356 representative patterns.
+
+\heading{Expanding a column.}
+To make expansion feasible we imposed the additional symmetry
+\(A_i=A_{61i\bmod130}\). Multiplying an index by 61 leaves its column
+unchanged, and doing so three times returns to the starting index. In each
+column the 13 indices form one fixed point and four triples, so only five
+signs can be chosen independently. For example, column 8 of the first
+length-130 solution sums to seven. It needs ten plus signs, which ordinarily
+allows \(\binom{13}{10}=286\) placements. With the symmetry, the fixed point
+and three of the four triples must be positive. This leaves just four
+placements. Only 29 of the 356 patterns can be expanded with this symmetry.
+
+\heading{Matching two halves of a row.}
+An even shift compares even-indexed entries only with even-indexed entries,
+and likewise for the odd ones. Write \(E_j=A_{2j}\) and \(O_j=A_{2j+1}\),
+two rows of length 65. For a half \(X\), record the vector whose entry at
+\(t\ne0\) is \(C_X(t)+C_X(kt)\). The full score in~\eqref{eq:one} at
+\(s=2t\) is the sum of the corresponding entries for \(E\) and \(O\).
+Hence two halves pass every even shift exactly when their vectors are
+negatives of each other. Related searches have matched rows by their
+difference counts \cite[\S4]{dk}.
+
+For each column pattern and \(k\), we stored the possible even halves in a
+hash table keyed by their vectors. Each odd half then needed one lookup
+to find all its partners. The search made 207,648 insertions and 225,216
+lookups across both multipliers. Odd shifts compare entries across halves,
+so the CPU tested those shifts on each retrieved combination. The counts
+below include both choices of \(k\).
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Stage & Choices of row and multiplier\\
+\midrule
+Before imposing the column symmetry & \(2\cdot 2^{130}=2^{131}\)\\
+After imposing the column symmetry & \(2\cdot 2^{50}=2^{51}\)\\
+Combinations of halves in the 29 patterns & 736,791,552\\
+Pairs of halves retrieved by matching at even shifts & 189,820\\
+Assignments also passing the odd shifts & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\section{The pairs}\label{sec:pairs}
+Read each bracket from left to right, one line at a time. The symbols \(+\)
+and \(-\) denote \(+1\) and \(-1\), following \cite[\S7.1]{lkb}.
+Substitution in the defining sum gives \(C_A(s)+C_B(s)=0\) at all 105
+nonzero shifts for the first pair and all 129 for each of the other two.
+
+\heading{Length 106, \(k=23\).}
+{\small\renewcommand{\arraystretch}{0.98}
+\[
+A_{1}=\left[\begin{array}{@{\,}*{22}{c@{}}@{\,}}
++&-&-&+&+&-&+&+&-&-&-&-&+&-&-&+&-&+&-&-&-&+ \\
+-&+&+&+&+&-&+&+&+&+&-&+&+&-&+&+&+&+&+&+&-&- \\
++&-&+&+&+&-&+&+&-&-&+&-&-&-&+&+&-&-&-&-&-&+ \\
++&+&-&+&+&+&+&-&+&-&+&-&+&-&+&-&-&-&-&+&+&- \\
+-&+&+&-&-&-&+&+&+&+&-&-&+&-&+&-&-&-
+\end{array}\right]\quad B_{1}=\left[\begin{array}{@{\,}*{22}{c@{}}@{\,}}
++&-&+&-&-&+&-&+&+&+&-&-&-&+&+&+&+&+&+&+&+&- \\
+-&+&-&+&-&+&-&-&+&+&+&-&+&+&+&-&+&+&+&-&+&+ \\
++&+&-&-&+&-&+&-&+&+&+&+&-&-&-&-&-&-&+&-&+&+ \\
++&+&+&+&-&+&+&-&+&-&-&+&-&-&+&+&-&+&+&-&+&+ \\
+-&-&-&+&+&+&-&-&-&+&+&-&+&-&-&-&-&+
+\end{array}\right]
+\]
+}
+\heading{Length 130, \(k=57\).}
+{\small\renewcommand{\arraystretch}{0.98}
+\[
+A_{2}=\left[\begin{array}{@{\,}*{22}{c@{}}@{\,}}
+-&+&+&+&+&+&+&-&+&-&-&-&-&+&+&+&+&-&+&-&-&- \\
++&+&-&-&-&+&+&-&-&-&+&-&-&-&-&-&+&+&+&-&+&+ \\
+-&+&-&-&-&+&-&-&-&+&-&-&-&+&+&-&-&+&-&-&+&+ \\
++&+&-&+&+&-&+&-&+&-&-&-&+&-&+&+&-&-&-&+&-&+ \\
++&-&-&+&+&-&+&-&+&+&+&-&+&-&+&+&-&-&+&+&+&- \\
++&-&+&+&+&+&-&+&-&-&+&-&+&-&-&+&+&-&+&+
+\end{array}\right]\quad B_{2}=\left[\begin{array}{@{\,}*{22}{c@{}}@{\,}}
+-&-&+&+&+&+&-&+&+&+&-&-&-&-&+&+&+&+&-&-&+&- \\
+-&+&-&-&-&+&-&+&-&+&+&-&-&-&+&+&-&-&+&+&-&+ \\
++&+&+&+&+&+&+&+&-&+&+&-&+&-&-&-&+&-&-&-&+&- \\
++&-&+&+&-&+&+&-&+&-&+&+&-&+&-&-&-&+&+&+&+&+ \\
+-&-&-&-&-&+&+&-&-&-&+&-&+&+&+&+&+&-&-&+&-&- \\
+-&-&+&+&+&+&+&-&+&-&+&+&+&+&-&+&+&+&+&+
+\end{array}\right]
+\]
+}
+\heading{Length 130, \(k=47\).}
+{\small\renewcommand{\arraystretch}{0.98}
+\[
+A_{3}=\left[\begin{array}{@{\,}*{22}{c@{}}@{\,}}
+-&+&-&+&-&+&-&+&-&+&+&-&+&+&+&+&+&-&+&-&-&- \\
++&-&+&-&-&-&+&+&+&-&-&-&+&-&+&+&-&-&+&-&+&- \\
++&+&+&+&+&+&-&-&+&+&+&-&+&+&+&+&-&+&+&-&-&+ \\
++&+&+&+&-&-&-&-&+&-&+&-&+&+&-&+&+&-&+&+&+&- \\
+-&+&+&+&+&-&+&-&-&+&-&+&+&-&-&-&-&-&-&-&-&- \\
+-&-&-&+&-&+&+&+&+&-&+&-&-&-&+&+&+&-&-&+
+\end{array}\right]\quad B_{3}=\left[\begin{array}{@{\,}*{22}{c@{}}@{\,}}
+-&-&+&+&+&+&+&-&+&+&-&+&+&-&-&+&-&+&+&-&+&+ \\
++&+&-&-&+&-&+&+&-&+&+&+&-&-&-&-&-&-&-&+&+&+ \\
++&+&+&-&+&+&+&-&-&+&+&-&-&-&+&+&+&-&+&+&+&- \\
+-&-&+&+&+&+&-&+&-&-&+&+&-&+&+&-&+&-&+&+&+&- \\
+-&+&-&-&+&-&-&-&+&-&+&+&-&-&-&+&+&-&+&-&-&- \\
++&+&-&+&+&+&-&+&+&-&-&-&+&-&-&+&-&+&+&+
+\end{array}\right]
+\]
+}
+\heading{Why the length-130 pairs are inequivalent.}
+Of the eight assignments, four give the second pair up to a common
+multiplication of indices and four give the third. To distinguish these
+groups, take the absolute values of the ordinary and alternating sums of
+each row. The two multisets are \(\{2,2,16,16\}\) and \(\{8,8,14,14\}\).
+Shifts, reversals, sign changes of a row and common multiplications of indices
+preserve the magnitudes. Swapping the rows or negating alternate entries of
+both rows permutes the four values \cite[\S2.1]{lkb}. Thus no composition
+of these equivalences carries one pair to the other.
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+\bibitem{dk} D.~{\v Z}.~{\DJ}okovi\'c and I.~S.~Kotsireas,
+\href{https://doi.org/10.1007/s11075-014-9910-4}{Some new periodic Golay pairs},
+\emph{Numer. Algorithms} 69 (2015), 523--530.
+\bibitem{lkb} T.~Lumsden, I.~Kotsireas and C.~Bright,
+\href{https://doi.org/10.1090/mcom/4096}{New results on periodic Golay pairs},
+\emph{Math. Comp.} 95 (2026), 1517--1539. \href{https://arxiv.org/abs/2408.15611v2}{arXiv:2408.15611v2 (2024)}.
+\bibitem{golay} M.~J.~E.~Golay,
+\href{https://doi.org/10.1109/TIT.1961.1057620}{Complementary series},
+\emph{IRE Trans. Inf. Theory} 7 (1961), 82--87.
+\bibitem{compression} D.~{\v Z}.~{\DJ}okovi\'c and I.~S.~Kotsireas,
+\href{https://doi.org/10.1007/s10623-013-9862-z}{Compression of periodic complementary sequences and applications},
+\emph{Des. Codes Cryptogr.} 74 (2015), 365--377.
+\end{thebibliography}}
+\end{document}
